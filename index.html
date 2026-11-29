@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="Zenitra Games">
 <meta property="og:url" content="https://brsbgtr.github.io/">
 <meta property="og:title" content="Barış Bağatur — Zenitra Games Portfolio">
-<meta property="og:description" content="Indie game developer (Unity & C#). Walk around an isometric 3D island to explore Traffic King, Rocket Surge and Arrows: Puzzle Maze, and download my CV.">
-<meta property="og:image" content="https://brsbgtr.github.io/preview.jpg">
+<meta property="og:description" content="Indie game developer (Unity & C#). Walk around an isometric 3D island to explore Park Legend, Traffic King, Rocket Surge and Arrows: Puzzle Maze, and download my CV.">
+<meta property="og:image" content="https://brsbgtr.github.io/preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zenitra Games isometric portfolio island">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Barış Bağatur — Zenitra Games Portfolio">
 <meta name="twitter:description" content="Indie game developer (Unity & C#). Walk around an isometric 3D island to explore my mobile games.">
-<meta name="twitter:image" content="https://brsbgtr.github.io/preview.jpg">
+<meta name="twitter:image" content="https://brsbgtr.github.io/preview.jpg?v=2">
 <meta name="theme-color" content="#1b1433">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +120,17 @@ body:not(.started) .hud{opacity:0;pointer-events:none}
 #lb button:hover{background:rgba(255,255,255,.2)}
 #lb .lb-x{top:18px;right:18px}#lb .lb-p{left:18px;top:50%;margin-top:-23px}#lb .lb-n{right:18px;top:50%;margin-top:-23px}
 #lb .lb-c{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:var(--muted)}
+.nb{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:3px 6px 2px;border-radius:999px;background:#fff;color:#1b1433;vertical-align:middle;line-height:1;margin-left:6px;box-shadow:0 0 0 2px rgba(46,229,157,.45);animation:nbp 1.6s ease-in-out infinite}
+.label.active .nb{background:#1b1433;color:#fff}
+@keyframes nbp{50%{box-shadow:0 0 0 5px rgba(46,229,157,0)}}
+.shot.vid{position:relative;aspect-ratio:16/9;width:auto}
+.shot.vid img{width:100%;height:100%;object-fit:cover}
+.shot.vid::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+.shot.vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:58px;height:58px;border-radius:50%;background:#fff;color:#1b1433;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.shot.vid .vt{position:absolute;left:10px;bottom:9px;z-index:1;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#lb iframe{display:none;width:min(1100px,calc(100vw - 120px));aspect-ratio:16/9;max-height:calc(100vh - 100px);border:0;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
+#lb.video img{display:none}#lb.video iframe{display:block}
+@media (max-width:760px){#lb iframe{width:calc(100vw - 24px)}}
 @media (max-width:760px){#lb img{max-width:calc(100vw - 24px);max-height:calc(100vh - 140px)}#lb .lb-p,#lb .lb-n{top:auto;bottom:14px;margin:0}}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:13px 16px;border-radius:14px;font-weight:800;font-size:14.5px;text-decoration:none;transition:transform .15s,filter .15s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
@@ -237,7 +248,7 @@ kbd{display:inline-block;min-width:24px;padding:3px 6px;border-radius:6px;border
 
 <aside id="panel" aria-live="polite"><div class="bar"></div><div class="p-wrap" id="panelBody"></div></aside>
 <div class="toast" id="toast"></div>
-<div id="lb" aria-hidden="true"><img alt=""><button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous">‹</button><button class="lb-n" aria-label="Next">›</button><div class="lb-c"></div></div>
+<div id="lb" aria-hidden="true"><img alt=""><iframe title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous">‹</button><button class="lb-n" aria-label="Next">›</button><div class="lb-c"></div></div>
 
 <!-- Intro -->
 <div id="intro">
@@ -270,16 +281,16 @@ const CONFIG = {
   role: { tr: 'Bilgisayar Mühendisliği Öğrencisi · Bağımsız Oyun Geliştirici', en: 'Computer Engineering Student · Indie Game Developer' },
   location: { tr: 'Muğla, Türkiye', en: 'Muğla, Türkiye' },
   about: {
-    tr: 'Unity, C# ve mobil oyun geliştirme üzerine uzmanlaşan bir Bilgisayar Mühendisliği öğrencisi ve bağımsız oyun geliştiricisiyim. Zenitra Games\'in kurucusu olarak Rocket Surge, Traffic King ve Arrows: Puzzle Maze oyunlarını fikir aşamasından Google Play yayınına ve sonrasındaki güncellemelere kadar tek başıma geliştirdim. Oynanış programlama, prosedürel bölüm üretimi, UI/UX ve performans optimizasyonu alanlarında deneyimliyim. Yazılım mühendisliği, siber güvenlik ve gömülü sistemlerle de ilgileniyorum.',
-    en: 'I\'m a Computer Engineering student and independent game developer specializing in Unity, C# and mobile game development. As the founder of Zenitra Games I built Rocket Surge, Traffic King and Arrows: Puzzle Maze on my own, from first concept to Google Play release and post-launch updates. I\'m experienced in gameplay programming, procedural level generation, UI/UX and performance optimization, and I\'m also interested in software engineering, cybersecurity and embedded systems.'
+    tr: 'Unity, C# ve mobil oyun geliştirme üzerine uzmanlaşan bir Bilgisayar Mühendisliği öğrencisi ve bağımsız oyun geliştiricisiyim. Zenitra Games\'in kurucusu olarak Rocket Surge, Traffic King, Arrows: Puzzle Maze ve Park Legend oyunlarını fikir aşamasından Google Play yayınına ve sonrasındaki güncellemelere kadar tek başıma geliştirdim. Oynanış programlama, prosedürel bölüm üretimi, UI/UX ve performans optimizasyonu alanlarında deneyimliyim. Yazılım mühendisliği, siber güvenlik ve gömülü sistemlerle de ilgileniyorum.',
+    en: 'I\'m a Computer Engineering student and independent game developer specializing in Unity, C# and mobile game development. As the founder of Zenitra Games I built Rocket Surge, Traffic King, Arrows: Puzzle Maze and Park Legend on my own, from first concept to Google Play release and post-launch updates. I\'m experienced in gameplay programming, procedural level generation, UI/UX and performance optimization, and I\'m also interested in software engineering, cybersecurity and embedded systems.'
   },
   skills: ['Unity', 'C#', 'UI/UX Design', 'Python', 'Java', 'Penetration Testing', 'Procedural Generation', 'Google Play'],
   languages: { tr: 'İngilizce', en: 'English' },
   experience: [
     { date: { tr: '02/2026 – Günümüz', en: '02/2026 – Present' },
       title: { tr: 'Kurucu & Bağımsız Oyun Geliştirici — Zenitra Games', en: 'Founder & Independent Game Developer — Zenitra Games' },
-      text: { tr: 'Unity ve C# ile üç mobil oyun geliştirip yayınladı. Oynanış mekanikleri, prosedürel bölüm üretimi, ilerleme sistemleri, Android performans optimizasyonu, reklam ve uygulama içi satın alma entegrasyonu.',
-              en: 'Built and shipped three mobile games with Unity and C#. Gameplay mechanics, procedural level generation, progression systems, Android performance optimization, ads and in-app purchase integration.' } },
+      text: { tr: 'Unity ve C# ile dört mobil oyun geliştirip yayınladı. Oynanış mekanikleri, prosedürel bölüm üretimi, ilerleme sistemleri, Android performans optimizasyonu, reklam ve uygulama içi satın alma entegrasyonu.',
+              en: 'Built and shipped four mobile games with Unity and C#. Gameplay mechanics, procedural level generation, progression systems, Android performance optimization, ads and in-app purchase integration.' } },
     { date: { tr: '07/2025 – 08/2025', en: '07/2025 – 08/2025' },
       title: { tr: 'Bilgisayar Mühendisliği Stajyeri — Ziraat Teknoloji', en: 'Computer Engineering Intern — Ziraat Teknoloji' },
       text: { tr: 'Ankara. Kurumsal ölçekte yazılım geliştirme süreçleri, çevik geliştirme döngüleri, kod analizi, hata ayıklama ve güvenli yazılım tasarımı.',
@@ -333,6 +344,19 @@ const CONFIG = {
       tags: ['Unity', 'C#', 'Android', 'Puzzle'], rating: '', downloads: '10+',
       shots: ['aG7oZi29_vEtI21FYMTP7uIbMFB2cJg3ccveJWr4nbtsSrOC8cHasWUwjtfMiI4z7Zlr-Zd1YMlvMCMLRg15AQ', 'yFBm7oqb5o32MgnCYWJa4KIcP598NmiEybdruEKrYenkmDQT8Zo9C5mgBLo5f_BXBC1bJOJi8E1ecrBfeZg5vg', 'pGyZ0MJc_Ys6S4kLnj8gVb5g4AcwIym3egAdANCLhA2lkmdOvcxt_STgmW4ojn4bjU-RrFixiCgivA6tfwOR6g', 'fS2mY1yLop1s3iRHPmZL8yAU7PBiz3phoD7g7TfBRjRet4sZP6E_fOaah9l930IecydqUgI2SfUGl1ErHs1VLg', '62EkLKtUr1MmkwPeEOtHSusZYjWDj7_1JO21V30xA9lobwuTgk4gL-6ek_9MfYk-Z0iilPeMpHOPA7hlMAhj', 'qMsDmeElFvBpevPBUR8Wvjg9u3UuUX9evOdiftAsVJTSYWKhcVsLLquPBIk3KjpAL001ItP-lwlVNOWWtTj0Rw'].map(id => PLAY_IMG + id),
       url: 'https://play.google.com/store/apps/details?id=com.ZenitraGames.ArrowsPuzzleMaze'
+    },
+    {
+      id: 'park', name: 'PARK LEGEND: Parking Puzzle', short: 'Park Legend', emoji: '🅿️', color: '#2ee59d', isNew: true,
+      icon: PLAY_IMG + '_IVC2x8r-o8ycXf0LCjRnueQTBNSelKDlvdLda0hLoMziLAsP7-66BoYXNSRVKaSKcYXHyCrjGh1pISoPI3EmA=s256',
+      genre: { tr: 'Bulmaca · Park', en: 'Puzzle · Parking' },
+      desc: { tr: 'Her renkli araba için kendi park yerine giden yolu çiz, sonra hepsi aynı anda hareket etsin. Yollar kesişiyorsa bir kavis ekleyerek zamanlamayı ayarla, çarpışma olursa rotayı yeniden çiz. 15 dünyada 225 bölüm; basınç plakaları, kapılar, sensörler, çatlak köprüler, rampalar ve hareketli trafik var. Her bölümde 3 yıldız ve Perfect Sync, Perfect Flow, Gold Master görevleri; topladığın paralarla garajdaki 36 arabanın kilidini aç.',
+              en: 'Draw a path for each colored car to its matching parking spot, then watch them all drive at once. If paths cross, add a curve to change the timing; if they crash, redraw the route. 225 levels across 15 worlds with pressure plates, gates, sensors, cracked bridges, ramps and moving traffic. Up to 3 stars per level with Perfect Sync, Perfect Flow and Gold Master missions, plus 36 cars to unlock in the garage.' },
+      dev: { tr: 'Dokunmatik yol çizme sistemi, araçların eş zamanlı hareketi ve çarpışma/zamanlama kontrolü, 15 dünya ve 225 bölümlük ilerleme, etkileşimli engel mekanikleri, 3 yıldızlı görev puanlama, garaj ve para ekonomisi, Türkçe/İngilizce yerelleştirme.',
+             en: 'Touch-based path drawing, simultaneous car movement with collision and timing checks, 225-level progression across 15 worlds, interactive obstacle mechanics, 3-star mission scoring, garage and coin economy, and English/Turkish localization.' },
+      tags: ['Unity', 'C#', 'Android', 'Puzzle'], rating: '', downloads: '10+',
+      trailer: 'Ppi6fSFhldc',
+      shots: ['CKIYvXJ_dQWXaTCX1sbShIF1NNzNOL9qSLod_wWRFa0YNdHPu1elVFy0gRUlnkrJtrrkiwBz5dhY69OfPdeb', 'c82lI4or9jisfpIw95XkZZDY3Gc90SQBHv_42RaeUjwbxDoDvxGgnOiFQV3s-qXi3cbZSNHdM0uSIYjEb1Ha', 'ZyVu9-YoqBuey-VmZLgIaDmmaQ2xO3V3o8kUtREkx0a57XITn0Mzhxmq2fvaREwOBXIiaAiEbaVMYmw70Cm6lA', '-WOtKngpxPuc_0OS0pW64kq4RwuwLJ7madr71Ai7kiwamQSIRehdq69zYWAOIN97wLJZgq5akvqz9-kE6QIq9Ns', 'OPtJMjQ30PGuZOhuP_eW3jcrBs7wwSKEsj6fsdxZ4VL9P45hcG049qE0Ht9yzWnWzZ7i45XRZfuGzB_-uwnFTA', 'MXeb9EmP2FmGJRZZMMwHz7hQQt96iG9pMYM1IQnU29CGkqIji6RHORBkWWXKUd_81w43izxKNjRtOeVToqvW', 'eGpRGfCE5HrLyuU5sWA9qoYQ5utTRHYoNg_FAVzVe_k2kD2qiZZzTUqkXyZPaUBoF38qDo9lO_lfIj2682fgeg'].map(id => PLAY_IMG + id),
+      url: 'https://play.google.com/store/apps/details?id=com.zenitragames.parklegend'
     }
   ]
 };
@@ -348,7 +372,7 @@ const I18N = {
     hintDesk: '<b>WASD</b> / <b>Oklar</b> yürü · <b>Shift</b> koş · <b>Tıkla</b> git · <b>E</b> panel',
     hintTouch: '<b>Joystick</b> ile yürü · <b>Dokun</b> ve git',
     kMove: 'Yürü', kRun: 'Koş', kClick: 'Tıkla, git', kE: 'Paneli aç/kapat',
-    play: 'Google Play\'de indir', allGames: 'Tüm oyunlarım (Google Play)', game: 'Oyun',
+    play: 'Google Play\'de indir', allGames: 'Tüm oyunlarım (Google Play)', game: 'Oyun', newBadge: 'YENİ', trailer: 'Fragman',
     downloadCv: 'CV\'yi indir (PDF)', openCv: 'Tarayıcıda aç', cvTitle: 'Özgeçmiş', cvKicker: 'CV',
     contact: 'İletişim', contactKicker: 'Bana ulaş', contactText: 'Bir proje, iş birliği ya da sadece merhaba demek için yaz!',
     about: 'Hakkımda', aboutKicker: 'Merhaba 👋', skills: 'Yetenekler', exp: 'Deneyim',
@@ -364,7 +388,7 @@ const I18N = {
     hintDesk: '<b>WASD</b> / <b>Arrows</b> walk · <b>Shift</b> run · <b>Click</b> to go · <b>E</b> panel',
     hintTouch: 'Walk with the <b>joystick</b> · <b>Tap</b> to go',
     kMove: 'Walk', kRun: 'Run', kClick: 'Click to go', kE: 'Toggle panel',
-    play: 'Get it on Google Play', allGames: 'All my games (Google Play)', game: 'Game',
+    play: 'Get it on Google Play', allGames: 'All my games (Google Play)', game: 'Game', newBadge: 'NEW', trailer: 'Trailer',
     downloadCv: 'Download CV (PDF)', openCv: 'Open in browser', cvTitle: 'Résumé', cvKicker: 'CV',
     contact: 'Contact', contactKicker: 'Get in touch', contactText: 'Write to me about a project, a collaboration or just to say hi!',
     about: 'About me', aboutKicker: 'Hello 👋', skills: 'Skills', exp: 'Experience',
@@ -442,11 +466,13 @@ const STATIONS = [
   { id: 'traffic', kind: 'game', game: 0, center: [12, 1], front: [7.4, 3.6], triggerR: 5.5, labelY: 3.4 },
   { id: 'rocket',  kind: 'game', game: 1, center: [-1, -13], front: [-0.7, -9.1], triggerR: 4.7, labelY: 4.8 },
   { id: 'arrows',  kind: 'game', game: 2, center: [-13, 0], front: [-8.6, 1.2], triggerR: 5.2, labelY: 3.0 },
+  { id: 'park',    kind: 'game', game: 3, center: [11.2, 10.6], front: [7.9, 7.4], triggerR: 4.9, labelY: 3.9 },
   { id: 'cv',      kind: 'cv',      center: [3, 13],  front: [0.8, 10.2], triggerR: 4.4, labelY: 4.6, color: '#b388ff', emoji: '📄' },
   { id: 'contact', kind: 'contact', center: [-9, 10], front: [-6.8, 7.5], triggerR: 3.8, labelY: 3.2, color: '#7bdff2', emoji: '✉️' },
   { id: 'about',   kind: 'about',   center: [-2.6, -2.5], front: [-1.05, -0.95], triggerR: 1.95, labelY: 2.9, color: '#ffd166', emoji: '👋' },
 ];
 STATIONS.forEach(s => { if (s.kind === 'game') { const g = CONFIG.games[s.game]; s.color = g.color; s.emoji = g.emoji; } });
+const byId = id => STATIONS.find(s => s.id === id);
 const stationLabel = s => s.kind === 'game' ? CONFIG.games[s.game].short : t(s.kind + 'Label');
 const SPAWN = new THREE.Vector3(2.2, 0, 2.2);
 const POND = { x: 9, z: -8, r: 2.2 };
@@ -629,7 +655,7 @@ function makeCar(color) {
   c.userData.wheels = wheels; return c;
 }
 {
-  const s = STATIONS[0]; const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
+  const s = byId('traffic'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
   const rx = 3.6, rz = 2.6, irx = 2.2, irz = 1.2, mrx = (rx + irx) / 2, mrz = (rz + irz) / 2;
   const sh = new THREE.Shape(); sh.absellipse(0, 0, rx, rz, 0, Math.PI * 2, false);
   const hole = new THREE.Path(); hole.absellipse(0, 0, irx, irz, 0, Math.PI * 2, true); sh.holes.push(hole);
@@ -674,7 +700,7 @@ function makeCar(color) {
 /* ===================== Rocket Surge ===================== */
 let rocketState = { phase: 'idle', t: 0, cool: 0 };
 {
-  const s = STATIONS[1]; const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
+  const s = byId('rocket'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
   g.add(mesh(CYL(1.75, 1.95, .35, 12), M('#cdc6dd'), 0, .175, 0));
   g.add(mesh(CYL(1.78, 1.78, .06, 24), M('#ffd166'), 0, .37, 0));
   g.add(mesh(CYL(1.2, 1.2, .07, 24), M('#3c3a52'), 0, .38, 0));
@@ -727,7 +753,7 @@ let rocketState = { phase: 'idle', t: 0, cool: 0 };
 
 /* ===================== Arrows Maze ===================== */
 {
-  const s = STATIONS[2]; const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
+  const s = byId('arrows'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
   g.add(mesh(BOX(6.6, .22, 6.6), M('#efe8ff'), 0, .11, 0));
   g.add(mesh(BOX(6.9, .1, 6.9), M('#7b6cf6'), 0, .05, 0));
   const maze = [
@@ -768,6 +794,106 @@ let rocketState = { phase: 'idle', t: 0, cool: 0 };
   addCol(cx, cz, 3.7); addCol(cx + 2.5, cz + 2.5, 1.2); addCol(cx - 2.5, cz - 2.5, 1.2); addCol(cx + 2.5, cz - 2.5, 1.2); addCol(cx - 2.5, cz + 2.5, 1.2);
 }
 
+/* ===================== Park Legend ===================== */
+// Oyunun mekaniği: her renkli araba kendi renginin park yerine çizilen yolu izler, hepsi aynı anda hareket eder.
+{
+  const s = byId('park'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.PI / 4;
+  // zemin: kaldırım + asfalt
+  g.add(mesh(BOX(6.9, .16, 5.5), M('#d9d2e6'), 0, .08, 0));
+  g.add(mesh(BOX(6.4, .06, 5), M('#3c3a52'), 0, .18, 0, false));
+  // giriş tarafında kesikli şerit
+  for (let i = 0; i < 7; i++) g.add(mesh(BOX(.4, .01, .07), M('#ffd166'), -2.7 + i * .9, .215, -.35, false));
+  // park yerleri (kameraya yakın sıra)
+  const COLS = ['#ff4d6d', '#4cc9f0', '#ffd166', '#2ee59d'];
+  const SPOT_X = [-2.25, -.75, .75, 2.25], SPOT_Z = 1.45, START_Z = -1.6;
+  const order = [2, 3, 0, 1];            // hangi araba hangi park yerine (yollar kesişsin)
+  const spotFill = [];
+  SPOT_X.forEach((x, i) => {
+    const col = COLS[order.indexOf(i)];
+    const fill = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.7), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .22, depthWrite: false }));
+    fill.rotation.x = -Math.PI / 2; fill.position.set(x, .22, SPOT_Z); g.add(fill); spotFill.push(fill);
+    const lm = M(col, { emissive: col, emissiveIntensity: .45 });
+    g.add(mesh(BOX(.07, .02, 1.7), lm, x - .6, .225, SPOT_Z, false));
+    g.add(mesh(BOX(.07, .02, 1.7), lm, x + .6, .225, SPOT_Z, false));
+    g.add(mesh(BOX(1.27, .02, .07), lm, x, .225, SPOT_Z + .85, false));
+    // tekerlek takozu
+    g.add(mesh(BOX(.7, .08, .1), M('#f1edff'), x, .26, SPOT_Z + .7));
+  });
+  // çizilen yollar: her araba için renkli noktalar
+  const DOTS = 34; const dotGeo = new THREE.CylinderGeometry(.065, .065, .025, 8);
+  const cars = [], curves = [], dots = [], m4 = new THREE.Matrix4();
+  for (let i = 0; i < 4; i++) {
+    const sx = SPOT_X[i], tx = SPOT_X[order[i]];
+    const bend = (tx - sx) * .35 + (i % 2 ? .5 : -.5);
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(sx, .3, START_Z), new THREE.Vector3(sx, .3, START_Z + .7),
+      new THREE.Vector3((sx + tx) / 2 + bend, .3, (START_Z + SPOT_Z) / 2),
+      new THREE.Vector3(tx, .3, SPOT_Z - .8), new THREE.Vector3(tx, .3, SPOT_Z)], false, 'catmullrom', .5);
+    curves.push(curve);
+    const dm = new THREE.InstancedMesh(dotGeo, new THREE.MeshBasicMaterial({ color: COLS[i], transparent: true, opacity: .95, toneMapped: false }), DOTS);
+    for (let k = 0; k < DOTS; k++) { const p = curve.getPointAt(k / (DOTS - 1)); m4.makeTranslation(p.x, .235, p.z); dm.setMatrixAt(k, m4); }
+    dm.count = 0; g.add(dm); dots.push(dm);
+    const car = makeCar(COLS[i]); car.scale.setScalar(.82); g.add(car); cars.push(car);
+  }
+  // büyük "P" tabelası (sağ kenar)
+  const pTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#2f6bff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 14; c.strokeRect(14, 14, w - 28, h - 28); c.fillStyle = '#fff'; c.font = '900 190px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('P', w / 2, h / 2 + 10); });
+  const sign = new THREE.Group(); sign.position.set(3.75, 0, -.4); g.add(sign);
+  sign.add(mesh(CYL(.07, .09, 2.6, 6), M('#2d2445'), 0, 1.3, 0));
+  sign.add(mesh(BOX(1.05, 1.05, .12), M('#2f6bff'), 0, 2.85, 0));
+  const pFace = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: pTex, toneMapped: false })); pFace.position.set(0, 2.85, .065); sign.add(pFace);
+  const pBack = pFace.clone(); pBack.rotation.y = Math.PI; pBack.position.z = -.065; sign.add(pBack);
+  sign.rotation.y = -Math.PI / 4;
+  // giriş bariyeri (sol kenar)
+  const gate = new THREE.Group(); gate.position.set(-3.75, 0, -1.6); g.add(gate);
+  gate.add(mesh(BOX(.36, .8, .36), M('#ffd166'), 0, .4, 0));
+  const armPivot = new THREE.Group(); armPivot.position.set(0, .72, 0); gate.add(armPivot);
+  for (let k = 0; k < 6; k++) armPivot.add(mesh(BOX(.3, .08, .08), M(k % 2 ? '#ff4d5a' : '#ffffff'), .25 + k * .3, 0, 0, false));
+  // kulübe
+  const booth = new THREE.Group(); booth.position.set(-3.75, 0, .9); g.add(booth);
+  booth.add(mesh(BOX(.8, 1, .8), M('#f1edff'), 0, .5, 0));
+  booth.add(mesh(BOX(.82, .3, .82), new THREE.MeshStandardMaterial({ color: '#7bdff2', emissive: '#2fb4d8', emissiveIntensity: .6 }), 0, .78, 0, false));
+  booth.add(mesh(BOX(.95, .1, .95), M('#2ee59d'), 0, 1.06, 0));
+  // 3 yıldız (bölüm bitince çıkar)
+  const starShape = new THREE.Shape();
+  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 - Math.PI / 2, r = k % 2 ? .16 : .38; const x = Math.cos(a) * r, y = Math.sin(a) * r; k ? starShape.lineTo(x, y) : starShape.moveTo(x, y); }
+  const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: .1, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 1 }); starGeo.center();
+  const starMat = M('#ffc93c', { metalness: .5, roughness: .3, emissive: '#a86a00', emissiveIntensity: .5 });
+  const stars = [-1, 0, 1].map(k => { const st = mesh(starGeo, starMat, k * 1, 2.6 + (k ? 0 : .3), 0, false); st.scale.setScalar(0); g.add(st); return st; });
+  const pw = new THREE.Vector3();
+  let tt0 = 0, prevPhase = '';
+  const CYCLE = 8.2, DELAY = [0, .42, .2, .62];   // her araba biraz farklı zamanda kalkar, kesişimde çarpışmazlar
+  registerStation(s, g, (tt, dt, act) => {
+    tt0 += dt * (act ? 1.25 : .8); const t = tt0 % CYCLE;
+    const phase = t < 2.3 ? 'draw' : t < 4.8 ? 'drive' : t < 7.2 ? 'park' : 'reset';
+    for (let i = 0; i < 4; i++) {
+      const car = cars[i], c = curves[i];
+      let u = 0, sc = .82;
+      if (phase === 'draw') { u = 0; dots[i].count = Math.round(clamp((t - i * .3) / 1.1, 0, 1) * DOTS); sc = .82 * Math.min(1, easeOut(clamp(t / .4, 0, 1)) * 1.1); }
+      else if (phase === 'drive') { u = easeInOut(clamp((t - 2.3 - DELAY[i]) / 1.85, 0, 1)); dots[i].count = DOTS; }
+      else if (phase === 'park') { u = 1; dots[i].count = DOTS; }
+      else { u = 1; const k = clamp((t - 7.2) / .9, 0, 1); dots[i].count = Math.round((1 - k) * DOTS); sc = .82 * (1 - easeInOut(k)); }
+      const p = c.getPointAt(u), tan = c.getTangentAt(Math.min(u, .999));
+      car.position.set(p.x, .2 + (phase === 'park' && t < 5.2 ? Math.abs(Math.sin((t - 4.8) * 8)) * .05 : 0), p.z);
+      car.rotation.y = Math.atan2(-tan.z, tan.x); car.scale.setScalar(Math.max(sc, .001));
+      if (phase === 'drive') { car.userData.wheels.forEach(w => w.rotation.y += dt * 12); if (rng() < dt * 5) { g.localToWorld(pw.copy(car.position)); spawn(pw, new THREE.Vector3(0, .5, 0), .4, .06, COLS[i], 0, 2); } }
+    }
+    const parked = phase === 'park';
+    spotFill.forEach(f => f.material.opacity = parked ? .42 + Math.sin(tt * 8) * .08 : .2);
+    stars.forEach((st, k) => { const k0 = 5 + k * .25; const want = parked && t > k0 ? 1 : 0; const sNow = st.scale.x; st.scale.setScalar(damp(sNow, want * (1 + Math.max(0, .25 - (t - k0)) * 1.6), 10, dt)); st.rotation.y = Math.sin(tt * 2 + k) * .4; st.position.y = (k === 1 ? 2.9 : 2.6) + Math.sin(tt * 2.5 + k) * .08; });
+    if (phase !== prevPhase) {
+      if (phase === 'park') { g.localToWorld(pw.set(0, 1.4, 1.2)); for (let k = 0; k < 26; k++) spawn(pw, new THREE.Vector3(rand(-2.5, 2.5), rand(2, 4.5), rand(-2.5, 2.5)), rand(.8, 1.3), rand(.07, .12), pick(COLS.concat('#ffffff')), -5, 1.2); if (act) { sfx.tone(660, .18, 'triangle', .04); sfx.tone(880, .18, 'triangle', .04, .25); sfx.tone(1320, .3, 'triangle', .04, .5); } }
+      if (phase === 'draw') cars.forEach(c => { g.localToWorld(pw.copy(c.position)); dustBurst(pw.x, pw.z, 5); });
+      prevPhase = phase;
+    }
+    armPivot.rotation.z = damp(armPivot.rotation.z, (phase === 'drive' || act) ? 1.35 : 0, 4, dt);
+    sign.position.y = 0; pFace.material.color.setScalar(act ? 1 + Math.sin(tt * 6) * .15 : 1);
+  });
+  // çarpışma: otoparkın üstünde yürünmesin
+  const loc = new THREE.Vector3(), ax = new THREE.Vector3(0, 1, 0);
+  [[-2.3, 0], [-.8, 0], [.8, 0], [2.3, 0], [-2.3, 1.4], [-.8, 1.4], [.8, 1.4], [2.3, 1.4], [-2.3, -1.4], [-.8, -1.4], [.8, -1.4], [2.3, -1.4]].forEach(([x, z]) => { loc.set(x, 0, z).applyAxisAngle(ax, Math.PI / 4); addCol(cx + loc.x, cz + loc.z, .95); });
+  [[3.75, -.4, .25], [-3.75, .9, .55], [-3.75, -1.6, .3]].forEach(([x, z, r]) => { loc.set(x, 0, z).applyAxisAngle(ax, Math.PI / 4); addCol(cx + loc.x, cz + loc.z, r); });
+}
+
 /* ===================== CV Office ===================== */
 const cvScreenTex = canvasTex(512, 300, (c, w, h) => {
   c.fillStyle = '#fbf8ff'; c.fillRect(0, 0, w, h);
@@ -787,7 +913,7 @@ const cvPaperTex = canvasTex(256, 340, (c, w, h) => {
   c.fillStyle = '#ffd166'; c.fillRect(30, 320, 196, 8);
 });
 {
-  const s = STATIONS[3]; const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.PI / 4;
+  const s = byId('cv'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.PI / 4;
   // floor
   g.add(mesh(BOX(4.8, .16, 3.8), M('#c58a5b'), 0, .08, 0));
   for (let i = 0; i < 8; i++) g.add(mesh(BOX(.03, .01, 3.8), M('#9d6943'), -2.1 + i * .6, .165, 0, false));
@@ -839,7 +965,7 @@ const cvPaperTex = canvasTex(256, 340, (c, w, h) => {
 
 /* ===================== Contact ===================== */
 {
-  const s = STATIONS[4]; const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
+  const s = byId('contact'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
   g.add(mesh(CYL(1.2, 1.3, .12, 10), M('#e2cc9f'), 0, .06, 0));
   g.add(mesh(BOX(.16, 1.1, .16), M('#7a4a2c'), 0, .55, 0));
   const mb = new THREE.Group(); mb.position.y = 1.25; mb.rotation.y = Math.PI / 4; g.add(mb);
@@ -878,7 +1004,7 @@ const cvPaperTex = canvasTex(256, 340, (c, w, h) => {
 /* ===================== About — robot Zeni ===================== */
 const robot = {};
 {
-  const s = STATIONS[5]; const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
+  const s = byId('about'); const [cx, cz] = s.center; const g = new THREE.Group(); g.position.set(cx, 0, cz);
   const bot = new THREE.Group(); g.add(bot); robot.g = bot;
   const white = M('#f1edff', { roughness: .45 }), purp = M('#7b6cf6');
   bot.add(mesh(new THREE.IcosahedronGeometry(.42, 1), white, 0, .75, 0));
@@ -1102,8 +1228,10 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 function img(src, fb, cls = '') { return src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${cls}" onerror="this.replaceWith(document.createTextNode('${fb}'))">` : fb; }
 function iconHTML(g) { return img(g.icon, g.emoji); }
 function shotsHTML(g) {
-  if (!g.shots.length) return [0, 1, 2].map(() => `<div class="shot ph">${t('shot')}</div>`).join('');
-  return g.shots.map((u, i) => `<button class="shot" data-shot="${g.id}" data-idx="${i}" aria-label="${t('shot')} ${i + 1}"><img src="${esc(shotSrc(u))}" alt="${esc(g.short)} ${i + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join('');
+  if (!g.shots.length && !g.trailer) return [0, 1, 2].map(() => `<div class="shot ph">${t('shot')}</div>`).join('');
+  const off = g.trailer ? 1 : 0;
+  const vid = g.trailer ? `<button class="shot vid" data-shot="${g.id}" data-idx="0" aria-label="${t('trailer')}"><img src="https://i.ytimg.com/vi/${esc(g.trailer)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="pl">▶</span><span class="vt">${t('trailer')}</span></button>` : '';
+  return vid + g.shots.map((u, i) => `<button class="shot" data-shot="${g.id}" data-idx="${i + off}" aria-label="${t('shot')} ${i + 1}"><img src="${esc(shotSrc(u))}" alt="${esc(g.short)} ${i + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join('');
 }
 const dlNum = d => parseInt(String(d || '').replace(/[^\d]/g, '')) || 0;
 const totalDl = () => { const n = CONFIG.games.reduce((a, g) => a + dlNum(g.downloads), 0); return n ? n.toLocaleString(LANG === 'tr' ? 'tr-TR' : 'en-US') + '+' : '—'; };
@@ -1112,7 +1240,7 @@ function panelHTML(s) {
   const x = `<button class="p-x" data-close aria-label="${t('close')}">✕</button>`;
   if (s.kind === 'game') {
     const g = CONFIG.games[s.game];
-    return `<div class="p-head"><div class="p-icon">${iconHTML(g)}</div><div><div class="p-kicker">${t('game')} · ${esc(L(g.genre))}</div><h2>${esc(g.name)}</h2></div>${x}</div>
+    return `<div class="p-head"><div class="p-icon">${iconHTML(g)}</div><div><div class="p-kicker">${t('game')} · ${esc(L(g.genre))}${g.isNew ? `<span class="nb">${t('newBadge')}</span>` : ''}</div><h2>${esc(g.name)}</h2></div>${x}</div>
       <p class="p-text">${esc(L(g.desc))}</p>
       <div class="tags">${g.rating ? `<span class="tag">⭐ ${esc(g.rating)}</span>` : ''}${g.downloads ? `<span class="tag">⬇ ${esc(g.downloads)} ${t('downloads')}</span>` : ''}${g.tags.map(tg => `<span class="tag">${esc(tg)}</span>`).join('')}</div>
       <div class="shots">${shotsHTML(g)}</div>
@@ -1159,11 +1287,16 @@ function closePanel(user) {
 }
 function togglePanel() { if (openStation) closePanel(true); else if (currentNear) { dismissed = null; openPanel(currentNear); } }
 /* ---------- lightbox ---------- */
-const lb = $('#lb'), lbImg = lb.querySelector('img'); let lbList = [], lbI = 0;
-function lbShow(i) { lbI = (i + lbList.length) % lbList.length; lbImg.src = shotSrc(lbList[lbI]).replace(/=h720$/, '=h1600'); lb.querySelector('.lb-c').textContent = `${lbI + 1} / ${lbList.length}`; }
-function lbOpen(g, i) { lbList = g.shots; lbShow(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); }
-function lbClose() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
-lb.addEventListener('click', e => { if (e.target.closest('.lb-p')) lbShow(lbI - 1); else if (e.target.closest('.lb-n')) lbShow(lbI + 1); else if (e.target !== lbImg) lbClose(); });
+const lb = $('#lb'), lbImg = lb.querySelector('img'), lbVid = lb.querySelector('iframe'); let lbList = [], lbI = 0;
+function lbShow(i) {
+  lbI = (i + lbList.length) % lbList.length; const it = lbList[lbI];
+  if (it && it.yt) { lb.classList.add('video'); lbVid.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.yt)}?autoplay=1&rel=0&playsinline=1`; }
+  else { lb.classList.remove('video'); lbVid.src = 'about:blank'; lbImg.src = shotSrc(it).replace(/=h720$/, '=h1600'); }
+  lb.querySelector('.lb-c').textContent = `${lbI + 1} / ${lbList.length}`;
+}
+function lbOpen(g, i) { lbList = (g.trailer ? [{ yt: g.trailer }] : []).concat(g.shots); lbShow(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); }
+function lbClose() { lb.classList.remove('open', 'video'); lbVid.src = 'about:blank'; lb.setAttribute('aria-hidden', 'true'); }
+lb.addEventListener('click', e => { if (e.target.closest('.lb-p')) lbShow(lbI - 1); else if (e.target.closest('.lb-n')) lbShow(lbI + 1); else if (e.target !== lbImg && e.target !== lbVid) lbClose(); });
 addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; e.stopImmediatePropagation(); e.preventDefault(); if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1); }, true);
 document.addEventListener('click', e => { const b = e.target.closest('[data-shot]'); if (!b) return; const g = CONFIG.games.find(g => g.id === b.dataset.shot); if (g) lbOpen(g, +b.dataset.idx); });
 panel.addEventListener('click', e => {
@@ -1176,7 +1309,7 @@ function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList
 /* ===================== UI: nav, labels, hint ===================== */
 const nav = $('#nav');
 function buildNav() {
-  nav.innerHTML = STATIONS.map(s => `<button class="chip" data-id="${s.id}" style="--c:${s.color}"><span class="ic">${s.kind === 'game' ? iconHTML(CONFIG.games[s.game]) : s.emoji}</span><span class="tx">${esc(stationLabel(s))}</span></button>`).join('');
+  nav.innerHTML = STATIONS.map(s => `<button class="chip" data-id="${s.id}" style="--c:${s.color}"><span class="ic">${s.kind === 'game' ? iconHTML(CONFIG.games[s.game]) : s.emoji}</span><span class="tx">${esc(stationLabel(s))}${s.kind === 'game' && CONFIG.games[s.game].isNew ? `<span class="nb">${t('newBadge')}</span>` : ''}</span></button>`).join('');
   refreshNav();
 }
 function refreshNav() { nav.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', openStation && c.dataset.id === openStation.id)); }
@@ -1186,11 +1319,11 @@ function buildLabels() {
   labelsEl.innerHTML = ''; labels.length = 0;
   STATIONS.forEach(s => {
     const el = document.createElement('div'); el.className = 'label'; el.style.setProperty('--c', s.color);
-    el.innerHTML = `<div class="inner"><span class="dot">${s.kind === 'game' ? iconHTML(CONFIG.games[s.game]) : s.emoji}</span>${esc(stationLabel(s))}</div>`; labelsEl.appendChild(el);
+    el.innerHTML = `<div class="inner"><span class="dot">${s.kind === 'game' ? iconHTML(CONFIG.games[s.game]) : s.emoji}</span>${esc(stationLabel(s))}${s.kind === 'game' && CONFIG.games[s.game].isNew ? `<span class="nb">${t('newBadge')}</span>` : ''}</div>`; labelsEl.appendChild(el);
     labels.push({ el, pos: new THREE.Vector3(s.center[0], s.labelY, s.center[1]), s });
   });
   const b = document.createElement('div'); b.className = 'label bubble'; b.innerHTML = `<div class="inner">${t('comeHere')}</div>`; labelsEl.appendChild(b);
-  labels.push({ el: b, pos: new THREE.Vector3(STATIONS[5].center[0], 3.55, STATIONS[5].center[1]), bubble: true });
+  labels.push({ el: b, pos: new THREE.Vector3(byId('about').center[0], 3.55, byId('about').center[1]), bubble: true });
   const pb = document.createElement('div'); pb.className = 'label bubble hidden'; pb.innerHTML = `<div class="inner">${isTouch ? t('tapOpen') : t('pressE')}</div>`; pb.style.pointerEvents = 'auto'; pb.addEventListener('click', togglePanel); labelsEl.appendChild(pb);
   labels.push({ el: pb, pos: new THREE.Vector3(), player: true });
 }
@@ -1243,7 +1376,7 @@ mm.addEventListener('click', e => {
 /* ===================== classic view ===================== */
 let classicOpen = false;
 function buildClassic() {
-  const g = CONFIG.games.map((g, i) => `<div class="card" style="--accent:${g.color}"><div class="p-icon">${iconHTML(g)}</div><h4>${esc(g.name)}</h4><div class="p-kicker">${esc(L(g.genre))}${g.rating ? ' · ⭐ ' + esc(g.rating) : ''}</div><p>${esc(L(g.desc))}</p><div class="shots" style="margin:4px -18px 6px;padding:0 18px 8px">${shotsHTML(g)}</div><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">▶ ${t('play')}</a></div>`).join('');
+  const g = [...CONFIG.games].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)).map((g, i) => `<div class="card" style="--accent:${g.color}"><div class="p-icon">${iconHTML(g)}</div><h4>${esc(g.name)}${g.isNew ? `<span class="nb">${t('newBadge')}</span>` : ''}</h4><div class="p-kicker">${esc(L(g.genre))}${g.rating ? ' · ⭐ ' + esc(g.rating) : ''}</div><p>${esc(L(g.desc))}</p><div class="shots" style="margin:4px -18px 6px;padding:0 18px 8px">${shotsHTML(g)}</div><a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">▶ ${t('play')}</a></div>`).join('');
   const links = CONFIG.links.filter(l => l.url).map(l => `<a class="row" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="ri">${l.icon}</span><span>${esc(l.name)}</span><span class="go">↗</span></a>`).join('');
   $('#classicBody').innerHTML = `
     <div class="cl-top"><div class="logo" style="${CONFIG.studioLogo ? 'background:#fff' : ''}">${img(CONFIG.studioLogo, 'Z')}</div><div style="font-family:var(--display);font-weight:800;letter-spacing:.06em">ZENITRA GAMES</div><button class="tbtn" id="back3d">${t('back3d')}</button></div>
