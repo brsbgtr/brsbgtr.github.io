@@ -7,6 +7,7 @@ const GAMES = {
   traffic: 'com.zenitragames.trafficking',
   rocket: 'com.zenitragames.rocketsurge',
   arrows: 'com.ZenitraGames.ArrowsPuzzleMaze',
+  park: 'com.zenitragames.parklegend',
 };
 const FILE = 'stats.json';
 
